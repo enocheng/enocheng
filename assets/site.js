@@ -359,7 +359,7 @@
   var SECS = [
     { id: "intro", theme: "navy", label: "Hi, I'm Enoch", kick: "Doom scroll", h: "Hi, I'm Enoch.", chips: ["AFM at Waterloo", "Class of 2029", "Going into finance"],
       draw: function (s) { standing(s, "ENOCH CHENG", 500, 470, 118, 12); flat(s, "scroll to fly through", 500, 520); } },
-    { id: "waterloo", theme: "white", label: "Waterloo", kick: "University of Waterloo", h: "Waterloo", chips: ["AFM", "3.70 GPA", "Data analytics stream"], go: ["See Waterloo", "waterloo.html"],
+    { id: "waterloo", theme: "white", label: "Waterloo", kick: "University of Waterloo", h: "Waterloo", chips: ["AFM", "Data analytics stream"], go: ["See Waterloo", "waterloo.html"],
       draw: function (s) {
         // Davis Centre: long, low, with roof vents and a skylight strip
         box(s, 110, 160, 420, 200, 58, "m-plain");
@@ -375,14 +375,18 @@
         box(s, 640, 440, 240, 240, 236, "m-concrete", 124);
         flat(s, "DP · Dana Porter", 760, 705);
       } },
-    { id: "taxpdf", theme: "blue", label: "TaxPDF", kick: "Summer 2025 · Markham", h: "TaxPDF", chips: ["30+ client files", "Payroll"], go: ["Learn more", "experience.html#taxpdf"],
+    { id: "taxpdf", theme: "blue", label: "TaxPDF", kick: "Summer 2025 · Richmond Hill", h: "TaxPDF", chips: ["30+ client files", "Payroll"], go: ["Learn more", "experience.html#taxpdf"],
       draw: function (s) {
-        box(s, 500, 250, 400, 130, 62, "m-white");
-        box(s, 500, 250, 400, 22, 14, "m-navy", 62);
-        for (var i = 0; i < 4; i++) box(s, 520 + i * 96, 372, 70, 8, 40, "m-glass");
-        standing(s, "TaxPDF", 700, 470, 56, 6);
-        [[560, 520], [640, 560], [820, 520], [880, 600]].forEach(function (t) { tri(s, t[0], t[1], 46, 90, "linear-gradient(#0a1640,#13215a)", true); });
-        box(s, 520, 600, 260, 4, 1, "m-white"); box(s, 520, 650, 260, 4, 1, "m-white");
+        // National Bank Plaza, 500 Highway 7 E: three storeys, podium sign on Highway 7, surface parking
+        box(s, 500, 230, 380, 170, 54, "m-white");
+        box(s, 500, 230, 380, 170, 50, "m-pale", 54);
+        box(s, 500, 230, 380, 170, 50, "m-white", 104);
+        box(s, 492, 222, 396, 186, 8, "m-navy", 154);
+        box(s, 665, 390, 50, 22, 104, "m-glass");
+        box(s, 560, 470, 120, 22, 54, "m-navy");
+        standing(s, "500", 620, 470, 40, 4);
+        for (var i = 0; i < 6; i++) box(s, 720 + i * 30, 470, 4, 110, 1, "m-white");
+        flat(s, "500 Highway 7 E · Richmond Hill", 690, 610);
       } },
     { id: "ridc", theme: "black", label: "RIDC", kick: "Winter 2026 · Toronto", h: "RIDC", chips: ["Real estate structures", "Python + Excel automation"], go: ["Learn more", "experience.html#ridc"],
       draw: function (s) {
@@ -421,7 +425,7 @@
         var w = el("i", "f wave"); place(w, 470, 520, 470, 130); s.appendChild(w);
         flat(s, "Victoria Harbour", 705, 670);
       } },
-    { id: "interests", theme: "black", label: "Off the clock", kick: "Interests", h: "Off the clock", chips: ["Golf", "Hiking", "Travel", "Baking", "Reading"], go: ["See interests", "interests.html"],
+    { id: "interests", theme: "black", label: "Off the clock", kick: "Interests", h: "Off the clock", chips: ["Golf", "Travel", "Baking", "Reading"], go: ["See interests", "interests.html"],
       draw: function (s) {
         var c = [[60, 30], [90, 50], [70, 40], [120, 70], [100, 60], [150, 90]];
         c.forEach(function (v, i) {
