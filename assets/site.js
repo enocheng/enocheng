@@ -253,7 +253,7 @@
       var layers = [["#0a1640", 0.0], ["#1e44d8", 0.06]];
       for (var L = 0; L < layers.length; L++) {
         var off = layers[L][1], lv = clamp(level - off * (dir > 0 ? 1 : -1) * 0, 0, 1.2);
-        var y0 = dir > 0 ? h - lv * (h + 120) + (L ? 50 : 0) : (h + 120) * (1 - lv) - 120 + (L ? 0 : 50);
+        var y0 = dir > 0 ? h - lv * (h + 120) + (L ? 50 : 0) : (h + 120) * lv - 120 + (L ? 0 : 50);
         x.fillStyle = layers[L][0]; x.beginPath();
         if (dir > 0) { x.moveTo(0, h); x.lineTo(0, y0); } else { x.moveTo(0, 0); x.lineTo(0, y0); }
         for (var px = 0; px <= w + 20; px += 20) {
