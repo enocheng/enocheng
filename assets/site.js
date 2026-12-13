@@ -14,7 +14,11 @@
 
   /* ---------- header ---------- */
   var nav = $(".nav");
-  function onScrollNav() { if (nav) nav.classList.toggle("small", window.scrollY > 40); }
+  var heroCue = $(".hero .cue");
+  function onScrollNav() {
+    if (nav) nav.classList.toggle("small", window.scrollY > 40);
+    if (heroCue && window.scrollY > 8) heroCue.classList.add("gone");
+  }
   window.addEventListener("scroll", onScrollNav, { passive: true });
   onScrollNav();
 
@@ -495,7 +499,9 @@
 
   /* ---------- input: wheel, touch, keys ---------- */
   var lastTouch = null, touchV = 0, lastT = 0;
+  function hideCue() { var c = d.getElementById("wcue"); if (c && !c._gone) { c._gone = true; c.classList.add("gone"); } }
   function nudge(dy) {
+    hideCue();
     if (RM) { pos = clamp(pos + dy, minP - 80, maxP + 80); return; }
     vel = clamp(vel + dy * 0.08, -60, 60);
   }
@@ -505,7 +511,7 @@
       var dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
       nudge(dy / K);
     }, { passive: false });
-    world.addEventListener("touchstart", function (e) { if (e.touches.length === 1) { lastTouch = e.touches[0].clientY; lastT = performance.now(); touchV = 0; vel *= 0.3; } }, { passive: true });
+    world.addEventListener("touchstart", function (e) { if (e.touches.length === 1) { hideCue(); lastTouch = e.touches[0].clientY; lastT = performance.now(); touchV = 0; vel *= 0.3; } }, { passive: true });
     world.addEventListener("touchmove", function (e) {
       if (lastTouch == null || e.touches.length !== 1) return;
       e.preventDefault();
@@ -518,6 +524,7 @@
       if (k === "Escape") { e.preventDefault(); exitWorld(); return; }
       var tag = (e.target && e.target.tagName) || "";
       if (k === " " && (tag === "BUTTON" || tag === "A")) return;
+      if (/^(Arrow|Page|Home|End| )/.test(k)) hideCue();
       if (k === "ArrowDown" || k === "PageDown" || k === " ") { e.preventDefault(); goTo(focusOf(clamp(nearest() + 1, 0, SECS.length - 1))); }
       else if (k === "ArrowUp" || k === "PageUp") { e.preventDefault(); goTo(focusOf(clamp(nearest() - 1, 0, SECS.length - 1))); }
       else if (k === "Home") { e.preventDefault(); goTo(minP); }
