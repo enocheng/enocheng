@@ -401,10 +401,12 @@ body.riding #ride{display:block}
 @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-100%)}}
 .cabin .leave{color:var(--n)}
 .route{position:absolute;top:66px;left:16px;right:16px;display:flex}
-.route::before{content:"";position:absolute;left:calc(100% / 16);right:calc(100% / 16);top:6px;height:2px;background:#b9c3e4}
+.route::before{content:"";position:absolute;left:calc(100% / 32);right:calc(100% / 32);top:6px;height:2px;background:#b9c3e4}
 .route button{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:0;border:0;background:none;color:var(--m);font-size:11.5px;font-weight:600;min-width:0}
 .route button::before{content:"";width:14px;height:14px;border-radius:50%;background:#eef1f9;border:2px solid #9aa6cf;transition:transform .3s var(--pop),background-color .3s}
-.route button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.route button span{position:absolute;top:20px;left:50%;transform:translateX(-50%);white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}
+.route button.on span,.route button:hover span,.route button:focus-visible span{opacity:1}
+.route button:first-child span{left:0;transform:none}.route button:last-child span{left:auto;right:0;transform:none}
 .route button.past::before{background:#9aa6cf}
 .route button.next::before{border-color:var(--b);animation:pulse 1s ease-in-out infinite alternate}
 .route button.on{color:var(--n)}
@@ -516,18 +518,20 @@ body.riding3{overflow:hidden}
 .t3-chips span{padding:6px 11px;border-radius:999px;background:rgb(51 88 240/.32);border:1px solid rgb(142 168 255/.3);font-size:13px}
 .t3-route{position:absolute;left:50%;bottom:22px;transform:translate(-50%,12px);display:flex;align-items:center;gap:0;padding:10px 16px;border-radius:999px;background:rgb(5 7 13/.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgb(142 168 255/.2);opacity:0;transition:.6s;max-width:calc(100% - 24px)}
 .t3-route.in{opacity:1;transform:translate(-50%,0)}
-.t3-stop{position:relative;display:grid;place-items:center;width:clamp(26px,5vw,46px);height:20px;border:0;background:none;cursor:pointer;color:var(--w);padding:0}
+.t3-stop{position:relative;display:grid;place-items:center;width:clamp(15px,calc((100vw - 72px) / 17),44px);height:20px;border:0;background:none;cursor:pointer;color:var(--w);padding:0}
 .t3-stop:before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:rgb(142 168 255/.3)}
 .t3-stop:first-child:before{left:50%}.t3-stop:last-child:before{right:50%}
 .t3-stop i{position:relative;width:10px;height:10px;border-radius:50%;background:#0a1640;border:2px solid var(--l);transition:.3s}
 .t3-stop span{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;padding:4px 8px;border-radius:6px;background:var(--w);color:var(--n);opacity:0;pointer-events:none;transition:.2s}
 .t3-stop:hover span,.t3-stop:focus-visible span,.t3-stop.here span{opacity:1}
+.t3-stop:first-child span{left:0;transform:none}.t3-stop:last-child span{left:auto;right:0;transform:none}
+@media (max-width:760px){.t3-stop i{width:8px;height:8px}.t3-route{padding:10px 12px}}
 .t3-stop.past i{background:var(--l)}
 .t3-stop.here i,.t3-stop.to i{background:var(--w);border-color:var(--w);box-shadow:0 0 0 5px rgb(51 88 240/.5)}
 .t3-stop.to i{animation:t3pulse 1.2s ease-in-out infinite}
 @keyframes t3pulse{50%{box-shadow:0 0 0 9px rgb(51 88 240/.15)}}
 .t3-stop:disabled{cursor:default}
-.t3-rhint{position:absolute;left:clamp(14px,4vw,48px);bottom:30px;font:500 12px var(--mono);letter-spacing:.08em;color:rgb(244 246 255/.6);opacity:0;transition:.6s}
+.t3-rhint{position:absolute;left:clamp(14px,4vw,48px);bottom:78px;font:500 12px var(--mono);letter-spacing:.08em;color:rgb(244 246 255/.6);opacity:0;transition:.6s}
 #t3[data-phase=ride] .t3-rhint{opacity:1}
 .t3-spd{position:absolute;left:clamp(14px,4vw,48px);top:84px;display:flex;align-items:baseline;gap:6px;font-family:var(--mono);opacity:0;transition:.5s;text-shadow:0 2px 14px rgb(5 7 13/.6)}
 .t3-spd b{font-size:34px;font-weight:600;font-variant-numeric:tabular-nums}
@@ -552,3 +556,10 @@ body.riding3{overflow:hidden}
   .js [data-rv],.js .tgroup .tiles li,.more li{opacity:1!important;transform:none!important}
   ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
 }
+.t3-vcap{position:absolute;left:clamp(14px,3.5vw,44px);top:clamp(78px,11vh,96px);display:flex;align-items:center;gap:10px;padding:8px 14px 8px 12px;border-radius:999px;background:rgb(7 16 51/.62);border:1px solid rgb(142 168 255/.26);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font:500 12px/1.2 "IBM Plex Mono",ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:#f4f6ff;opacity:0;transform:translateY(-6px);transition:opacity .5s .35s,transform .5s .35s;pointer-events:none;max-width:calc(100% - 28px)}
+.t3-vcap::before{content:"";width:8px;height:8px;flex:none;background:#3358f0;box-shadow:0 0 0 3px rgb(51 88 240/.28)}
+.t3-vcap.in{opacity:1;transform:none}
+.t3-seam{position:absolute;top:0;bottom:0;left:-1px;width:2px;background:#f4f6ff;box-shadow:0 0 18px 2px rgb(51 88 240/.75);opacity:0;pointer-events:none;will-change:transform}
+.t3-seam.in{opacity:1}
+@media (max-width:760px){.t3-vcap{top:116px;font-size:11px}}
+@media (prefers-reduced-motion:reduce){.t3-vcap{transition:none}}

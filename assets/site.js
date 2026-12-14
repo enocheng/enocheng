@@ -295,13 +295,21 @@
   var LINKEDIN = "https://www.linkedin.com/in/enoch-cheng-canada";
   var STOPS = [
     { id: "home", name: "Enoch Cheng", scene: null },
-    { id: "waterloo", name: "Waterloo", when: "2024", kick: "University of Waterloo", h: "Waterloo", chips: ["AFM", "Data analytics stream"], go: ["See Waterloo", "waterloo.html"], scene: sceneCampus },
-    { id: "taxpdf", name: "TaxPDF", when: "2025", kick: "Summer 2025 · Richmond Hill", h: "TaxPDF", chips: ["30+ client files", "Payroll"], go: ["Learn more", "experience.html#taxpdf"], scene: sceneOffice },
+    { id: "gta", name: "Greater Toronto Area", when: "Home", kick: "Where I grew up", h: "Greater Toronto Area", chips: ["North York", "Markham", "Newmarket", "Aurora"], go: null, scene: sceneMidtown },
+    { id: "waterloo", name: "Waterloo", when: "2024", kick: "University of Waterloo", h: "Waterloo", chips: ["AFM · Data analytics", "GBB · Quantify · CS Club", "Case competitions", "$30K+ raised"], go: ["See Waterloo", "waterloo.html"], scene: sceneCampus },
+    { id: "zc", name: "Z&C CPA", when: "2025", kick: "Summer 2025 · Richmond Hill", h: "Z&C CPA Professional Corporation", chips: ["Small accounting firm", "30+ client files", "Payroll"], go: ["Learn more", "experience.html#taxpdf"], scene: sceneOffice },
     { id: "ridc", name: "RIDC", when: "2026", kick: "Winter 2026 · Toronto", h: "RIDC", chips: ["Real estate structures", "Python + Excel automation"], go: ["Learn more", "experience.html#ridc"], scene: sceneMidtown },
     { id: "brookfield", name: "Brookfield", when: "2026", kick: "Fall 2026 · Toronto", h: "Brookfield", chips: ["Tax provisions", "IFRS to US GAAP"], go: ["Learn more", "experience.html#brookfield"], scene: sceneDowntown },
-    { id: "clubs", name: "Clubs", when: "Now", kick: "GBB · Quantify · CS Club", h: "Clubs", chips: ["$30K+ raised", "30+ consultants led"], go: ["See clubs", "waterloo.html#clubs"], scene: sceneClubs },
-    { id: "hk", name: "Hong Kong", when: "2027", kick: "Exchange · Fall 2027", h: "Hong Kong", chips: ["CUHK", "Fall 2027"], go: ["See exchange", "waterloo.html#exchange"], scene: sceneHK },
-    { id: "interests", name: "Off the clock", when: "Daily", kick: "Interests", h: "Off the clock", chips: ["Golf", "Travel", "Baking", "Reading"], go: ["See interests", "interests.html"], scene: sceneGolf },
+    { id: "aviation", name: "Aviation", when: "Interest", kick: "Interest · Aviation", h: "Aviation", chips: ["Favourite fighter: JAS 39E Gripen E"], go: null, scene: sceneOpen },
+    { id: "baking", name: "Baking", when: "Interest", kick: "Interest · Baking", h: "Baking", chips: ["Favourite to make: macarons"], go: null, scene: sceneOpen },
+    { id: "travel", name: "Travelling", when: "Interest", kick: "Interest · Travelling", h: "Travelling", chips: ["Favourite airliner: Boeing 757"], go: null, scene: sceneOpen },
+    { id: "kbbq", name: "Korean BBQ", when: "Interest", kick: "Interest · Food", h: "Korean BBQ", chips: ["Sit down, grill at the table"], go: null, scene: sceneOpen },
+    { id: "skiing", name: "Skiing", when: "Interest", kick: "Interest · Skiing", h: "Skiing", chips: ["Canadian, eh"], go: null, scene: sceneOpen },
+    { id: "investing", name: "Investing", when: "Interest", kick: "Interest · Investing", h: "Investing", chips: ["Favourite stock: Cameco", "\u201cWonderful company\u201d"], go: null, scene: sceneOpen },
+    { id: "rainy", name: "Rainy days", when: "Interest", kick: "Interest · Weather", h: "I'm a rainy day type of guy.", chips: [], go: null, scene: sceneOpen },
+    { id: "shenyang", name: "Shenyang", when: "Roots", kick: "Liaoning, China", h: "Family roots in Shenyang", chips: [], go: null, scene: sceneOpen },
+    { id: "starwars", name: "Star Wars", when: "Interest", kick: "Interest · Film", h: "A huge Star Wars fan", chips: [], go: null, scene: sceneOpen },
+    { id: "gaming", name: "Gaming", when: "Interest", kick: "Interest · Games", h: "Strategy and competitive games", chips: [], go: null, scene: sceneOpen },
     { id: "contact", name: "Say hello", when: "Any time", kick: "Last stop", h: "Let's talk.", chips: [], go: ["LinkedIn", LINKEDIN, true], scene: sceneTerminal }
   ];
   var LAST = STOPS.length - 1, GAPX = 9000;
@@ -616,43 +624,10 @@
     bldg(c, x + 10 * s, gy, 58 * s, 214 * s, s, 52, "#22337c", 0.6);
     c.fillStyle = "#8ea8ff"; c.fillRect(x - 70 * s, gy - 250 * s, 64 * s, 2 * s); c.fillRect(x + 10 * s, gy - 214 * s, 58 * s, 2 * s);
   }
-  function sceneClubs(c, x, gy, s) {
-    sceneCampus(c, x, gy, s * 0.8);
-    var names = ["GBB", "QUANTIFY", "CS CLUB"], cols = ["#2a50ea", "#f4f6ff", "#13215a"];
-    for (var i = 0; i < 3; i++) {
-      var fx = x - 150 * s + i * 150 * s;
-      c.fillStyle = "#c9d3f5"; c.fillRect(fx, gy - 120 * s, 3 * s, 120 * s);
-      c.fillStyle = cols[i]; c.fillRect(fx + 3 * s, gy - 120 * s, 70 * s, 34 * s);
-      c.fillStyle = i === 1 ? "#0a1640" : "#f4f6ff"; c.font = "700 " + (11 * s) + "px " + FONT; c.textAlign = "center"; c.textBaseline = "middle";
-      c.fillText(names[i], fx + 38 * s, gy - 103 * s);
-    }
-    c.strokeStyle = GLOW + ".7)"; c.lineWidth = 1.2 * s; c.beginPath(); c.moveTo(x - 300 * s, gy - 70 * s);
-    c.quadraticCurveTo(x, gy - 20 * s, x + 300 * s, gy - 70 * s); c.stroke();
-    for (var b = 0; b < 16; b++) { var u = b / 15, bx = x - 300 * s + u * 600 * s, by = gy - 70 * s + 2 * u * (1 - u) * 50 * s; c.fillStyle = GLOW + ".95)"; c.beginPath(); c.arc(bx, by, 2.2 * s, 0, 6.3); c.fill(); }
-  }
-  function sceneHK(c, x, gy, s) {
-    c.fillStyle = "#16266a";
-    c.beginPath(); c.moveTo(x - 420 * s, gy); c.quadraticCurveTo(x - 220 * s, gy - 200 * s, x - 60 * s, gy - 170 * s); c.quadraticCurveTo(x + 120 * s, gy - 230 * s, x + 420 * s, gy); c.fill();
-    for (var i = 0; i < 13; i++) { var h = 70 + rnd(i + 60) * 130; bldg(c, x - 330 * s + i * 50 * s, gy, 40 * s, h * s, s, 61 + i, i % 3 ? "#1b2a6c" : "#22337c", 0.6); }
-    // the tall tower by the harbour
-    var tx = x + 70 * s; bldg(c, tx, gy, 46 * s, 300 * s, s, 80, "#2a3f94", 0.65);
-    c.fillStyle = "#2a3f94"; c.beginPath(); c.moveTo(tx + 4 * s, gy - 300 * s); c.lineTo(tx + 10 * s, gy - 330 * s); c.lineTo(tx + 36 * s, gy - 330 * s); c.lineTo(tx + 42 * s, gy - 300 * s); c.fill();
-    c.fillStyle = "#0e1c57"; c.fillRect(x - 440 * s, gy, 880 * s, 26 * s);
-    for (var r = 0; r < 26; r++) { c.fillStyle = GLOW + (0.15 + rnd(r + 90) * 0.4) + ")"; c.fillRect(x - 330 * s + rnd(r + 5) * 660 * s, gy + (4 + rnd(r) * 18) * s, (8 + rnd(r + 3) * 22) * s, 1.4 * s); }
-  }
-  function sceneGolf(c, x, gy, s) {
-    c.fillStyle = "#183584"; c.beginPath(); c.ellipse(x, gy + 10 * s, 360 * s, 60 * s, 0, Math.PI, 0); c.fill();
-    c.fillStyle = "#1e44d8"; c.beginPath(); c.ellipse(x + 40 * s, gy - 30 * s, 90 * s, 14 * s, 0, 0, 6.3); c.fill();
-    c.fillStyle = "#0a1640"; c.beginPath(); c.ellipse(x + 50 * s, gy - 30 * s, 5 * s, 2.4 * s, 0, 0, 6.3); c.fill();
-    c.fillStyle = "#f4f6ff"; c.fillRect(x + 50 * s, gy - 100 * s, 2.4 * s, 70 * s);
-    var wv = Math.sin(tNow / 300) * 4 * s; c.fillStyle = "#8ea8ff";
-    c.beginPath(); c.moveTo(x + 52 * s, gy - 100 * s); c.lineTo(x + 84 * s + wv, gy - 92 * s); c.lineTo(x + 52 * s, gy - 84 * s); c.fill();
-    c.fillStyle = "#c9d3f5"; c.beginPath(); c.ellipse(x - 120 * s, gy - 18 * s, 40 * s, 7 * s, 0, 0, 6.3); c.fill();
-    for (var t = 0; t < 4; t++) tree(c, x - 330 * s + t * 200 * s + (t > 1 ? 100 * s : 0), gy, s, 15 + rnd(t + 4) * 8);
-    // a plane, for travel
-    var px = x - 200 * s + ((tNow / 25) % (500 * s)), py = gy - 220 * s;
-    c.fillStyle = "#f4f6ff"; c.fillRect(px, py, 30 * s, 3 * s); c.fillRect(px + 10 * s, py - 8 * s, 4 * s, 19 * s); c.fillRect(px, py - 4 * s, 3 * s, 7 * s);
-    if ((tNow / 500 | 0) % 2) { c.fillStyle = "#ff5a6a"; c.fillRect(px + 12 * s, py + 10 * s, 3 * s, 3 * s); }
+  function sceneOpen(c, x, gy, s) {
+    c.fillStyle = "#183584"; c.beginPath(); c.ellipse(x - 80 * s, gy + 10 * s, 360 * s, 70 * s, 0, Math.PI, 0); c.fill();
+    c.fillStyle = "#13215a"; c.beginPath(); c.ellipse(x + 220 * s, gy + 10 * s, 260 * s, 46 * s, 0, Math.PI, 0); c.fill();
+    for (var t = 0; t < 6; t++) tree(c, x - 330 * s + t * 130 * s, gy, s, 13 + rnd(t + 4) * 8);
   }
   function sceneTerminal(c, x, gy, s) {
     c.fillStyle = "#1f3077"; c.fillRect(x - 260 * s, gy - 90 * s, 520 * s, 90 * s);
@@ -785,7 +760,7 @@
 
   /* ---------- in and out ---------- */
   /* ---------- the 3D journey (falls back to the 2D ride above) ---------- */
-  var T3URL = new URL("assets/train.js?v=12", location.href).href, t3stop = null, t3root = null;
+  var T3URL = new URL("assets/train.js?v=13", location.href).href, t3stop = null, t3root = null;
   function webgl() { try { var c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"))); } catch (e) { return false; } }
   function prefetch3() { if (prefetch3.done || RM) return; prefetch3.done = true; var l = el("link"); l.rel = "modulepreload"; l.href = T3URL; document.head.appendChild(l); }
   $$("[data-doom]").forEach(function (a) { a.addEventListener("pointerenter", prefetch3); a.addEventListener("focus", prefetch3); });
