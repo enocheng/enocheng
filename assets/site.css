@@ -464,10 +464,10 @@ body.riding3{overflow:hidden}
 .t3-top{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:14px;padding:18px clamp(14px,3vw,30px);background:linear-gradient(rgb(5 7 13/.55),transparent)}
 .t3-plate{display:flex;align-items:center;gap:10px;padding:9px 15px;border-radius:999px;background:rgb(10 22 64/.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgb(142 168 255/.25);font-weight:600;font-size:14px;white-space:nowrap}
 .t3-dot{width:9px;height:9px;border-radius:50%;background:var(--b2);box-shadow:0 0 0 4px rgb(51 88 240/.25),0 0 14px var(--b2)}
-.t3-led{flex:1;min-width:0;max-width:520px;margin:0 auto;height:38px;border-radius:9px;background:#020309;border:1px solid #1a2140;overflow:hidden;position:relative;opacity:0;transform:translateY(-8px);transition:.5s}
+.t3-led{flex:1;min-width:0;max-width:520px;margin:0 auto;height:38px;border-radius:9px;background:#05070d;border:1px solid #1e44d8;overflow:hidden;position:relative;opacity:0;transform:translateY(-8px);transition:.5s}
 .t3-led.in{opacity:1;transform:none}
 .t3-led:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 2px,rgb(0 0 0/.35) 2px 3px),repeating-linear-gradient(transparent 0 2px,rgb(0 0 0/.3) 2px 3px);pointer-events:none}
-.t3-ledin{position:absolute;left:0;top:0;height:100%;display:flex;align-items:center;padding:0 18px;white-space:nowrap;font-family:var(--mono);font-weight:600;font-size:15px;color:#ffb46b;text-shadow:0 0 8px rgb(255 160 80/.7)}
+.t3-ledin{position:absolute;left:0;top:0;height:100%;display:flex;align-items:center;padding:0 18px;white-space:nowrap;font-family:var(--mono);font-weight:600;font-size:15px;color:#f4f6ff;text-shadow:0 0 8px rgb(51 88 240/.85)}
 .t3-led.moving .t3-ledin{animation:t3marq 9s linear infinite}
 @keyframes t3marq{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
 .t3-exit{margin-left:auto;padding:10px 18px;border-radius:999px;border:1px solid rgb(244 246 255/.5);background:rgb(5 7 13/.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--w);font:600 14px var(--f);cursor:pointer;transition:.25s;white-space:nowrap}
@@ -542,7 +542,7 @@ body.riding3{overflow:hidden}
   .t3-hero{padding:20px;bottom:14px;left:14px}
   .t3-led{display:none}.t3-led.in{display:block;position:absolute;left:14px;right:14px;top:66px;max-width:none}
   .t3-card{left:14px;right:14px;width:auto;bottom:74px;padding:20px}
-  .t3-rhint{display:none}.t3-spd{top:116px}
+  .t3-rhint{display:none}.t3-spd{top:auto;bottom:calc(96px + env(safe-area-inset-bottom,0px))}
   .t3-plate{font-size:13px;padding:8px 12px}
   .t3-exit{padding:9px 14px;font-size:13px}
 }
