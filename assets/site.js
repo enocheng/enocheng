@@ -383,7 +383,6 @@
     tk.appendChild(el("span", "stamp mono", "Boarded"));
     seq.appendChild(tk);
     seq.appendChild(el("div", "flash"));
-    var sk = el("button", "skip mono", "Skip"); sk.type = "button"; sk.addEventListener("click", function () { clearLater(); openCabin(seq._target); }); seq.appendChild(sk);
     ride.appendChild(seq);
 
     /* the cabin */
@@ -785,10 +784,50 @@
   }
 
   /* ---------- in and out ---------- */
-  function enter() {
+  /* ---------- the 3D journey (falls back to the 2D ride above) ---------- */
+  var T3URL = new URL("assets/train.js?v=11", location.href).href, t3stop = null, t3root = null;
+  function webgl() { try { var c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"))); } catch (e) { return false; } }
+  function prefetch3() { if (prefetch3.done || RM) return; prefetch3.done = true; var l = el("link"); l.rel = "modulepreload"; l.href = T3URL; document.head.appendChild(l); }
+  $$("[data-doom]").forEach(function (a) { a.addEventListener("pointerenter", prefetch3); a.addEventListener("focus", prefetch3); });
+  function enter3() {
+    if (RM || !webgl()) return false;
+    if (t3root) return true;
+    t3root = el("div"); t3root.id = "t3"; t3root.tabIndex = -1; t3root.setAttribute("role", "region"); t3root.setAttribute("aria-label", "Bullet Train: a ride through my story");
+    var load = el("div", "t3-load"); load.innerHTML = "<p>Opening the station</p>"; t3root.appendChild(load);
+    body.appendChild(t3root); body.classList.add("riding3");
+    if (location.hash.indexOf("#train") !== 0) { try { history.replaceState(null, "", "#train"); } catch (e) {} }
+    var m = /shot=([^&]+)/.exec(location.hash);
+    var root = t3root;
+    import(T3URL).then(function (mod) {
+      if (t3root !== root) return;
+      t3stop = mod.start({
+        root: root,
+        stops: STOPS.map(function (s) { return { id: s.id, name: s.name, when: s.when || "", kick: s.kick || "", h: s.h || s.name, chips: s.chips || [], go: s.go || null }; }),
+        onExit: exit3,
+        onNavigate: function (href) { flood(function () { location.href = href; }); },
+        debug: m ? decodeURIComponent(m[1]) : null
+      });
+      setTimeout(function () { load.classList.add("out"); setTimeout(function () { if (load.parentNode) load.parentNode.removeChild(load); }, 800); }, 250);
+    }).catch(function (err) {
+      if (window.console) console.warn("3D ride unavailable, using the 2D ride", err);
+      if (t3root === root) { if (root.parentNode) root.parentNode.removeChild(root); t3root = null; body.classList.remove("riding3"); enter2(); }
+    });
+    return true;
+  }
+  function exit3() {
+    flood(function () {
+      if (t3stop) { try { t3stop(); } catch (e) {} } t3stop = null;
+      if (t3root && t3root.parentNode) t3root.parentNode.removeChild(t3root); t3root = null;
+      body.classList.remove("riding3");
+      try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+      var b = $(".nav [data-doom]"); if (b) b.focus();
+    });
+  }
+  function enter() { if (!enter3()) enter2(); }
+  function enter2() {
     if (!built) buildRide();
     body.classList.add("riding");
-    if (location.hash !== "#train") { try { history.replaceState(null, "", "#train"); } catch (e) {} }
+    if (location.hash.indexOf("#train") !== 0) { try { history.replaceState(null, "", "#train"); } catch (e) {} }
     openHall();
     if (!running) { running = true; raf(frame); }
     setTimeout(function () { try { ride.focus({ preventScroll: true }); } catch (e) { ride.focus(); } }, 30);
@@ -803,7 +842,7 @@
   }
   window.World = { enter: enter, exit: exitRide };
 
-  if (location.hash === "#train" || location.hash === "#doom") {
+  if (location.hash.indexOf("#train") === 0 || location.hash === "#doom") {
     // arrive still covered in blue from the other page, then drain into the station
     if (RM) { html.classList.remove("arriving"); enter(); }
     else { flood(function () { html.classList.remove("arriving"); enter(); }, null, true); }
