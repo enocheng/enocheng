@@ -276,24 +276,24 @@
     raf(step);
   }
 
-  /* ---------- Doom scroll links ---------- */
+  /* ---------- Bullet Train links ---------- */
   $$("[data-doom]").forEach(function (a) {
     a.addEventListener("click", function (e) {
       e.preventDefault();
       if (page === "home" && window.World) { flood(window.World.enter); }
-      else { flood(function () { location.href = "index.html#doom"; }); }
+      else { flood(function () { location.href = "index.html#train"; }); }
     });
   });
 
   /* ======================================================
-     DOOM SCROLL WORLD (home page only)
+     BULLET TRAIN WORLD (home page only)
      ====================================================== */
   if (page !== "home") { html.classList.remove("arriving"); return; }
 
   var LINKEDIN = "https://www.linkedin.com/in/enoch-cheng-canada";
-  var built = false, world, stage, plane, sky, sctx, secEls = [], tops = [], H = 900, GAP = 620;
+  var built = false, world, stage, plane, sky, sctx, secEls = [], tops = [], H = 900, GAP = 280, train;
   var pos = 0, vel = 0, minP = 0, maxP = 0, K = 1, running = false, active = -1, moved = 0, startPos = 0;
-  var FR = RM ? 0 : 0.955;
+  var FR = RM ? 0 : 0.972;
 
   function px(n) { return n + "px"; }
   function place(e, x, y, w, h) { e.style.left = px(x); e.style.top = px(y); if (w != null) e.style.width = px(w); if (h != null) e.style.height = px(h); return e; }
@@ -361,7 +361,7 @@
   }
 
   var SECS = [
-    { id: "intro", theme: "navy", label: "Hi, I'm Enoch", kick: "Doom scroll", h: "Hi, I'm Enoch.", chips: ["AFM at Waterloo", "Class of 2029", "Going into finance"],
+    { id: "intro", theme: "navy", label: "Hi, I'm Enoch", kick: "Bullet Train", h: "Hi, I'm Enoch.", chips: ["AFM at Waterloo", "Class of 2029", "Going into finance"],
       draw: function (s) { standing(s, "ENOCH CHENG", 500, 470, 118, 12); flat(s, "scroll to fly through", 500, 520); } },
     { id: "waterloo", theme: "white", label: "Waterloo", kick: "University of Waterloo", h: "Waterloo", chips: ["AFM", "Data analytics stream"], go: ["See Waterloo", "waterloo.html"],
       draw: function (s) {
@@ -450,14 +450,14 @@
   ];
 
   function buildWorld() {
-    world = el("div"); world.id = "world"; world.setAttribute("role", "dialog"); world.setAttribute("aria-modal", "true"); world.setAttribute("aria-label", "Doom scroll, a 3D tour"); world.tabIndex = -1;
+    world = el("div"); world.id = "world"; world.setAttribute("role", "dialog"); world.setAttribute("aria-modal", "true"); world.setAttribute("aria-label", "Bullet Train, a 3D ride through my story"); world.tabIndex = -1;
     sky = el("canvas"); sky.id = "sky"; world.appendChild(sky); sctx = sky.getContext && sky.getContext("2d");
     stage = el("div", "stage"); plane = el("div", "plane"); stage.appendChild(plane); world.appendChild(stage);
     SECS.forEach(function (S, i) {
       var sec = el("section", "sec t-" + S.theme); sec.setAttribute("data-i", String(i)); sec.setAttribute("aria-label", S.label);
       sec.appendChild(el("div", "slab"));
       ["fr", "lf", "rt"].forEach(function (k) { sec.appendChild(el("i", "eg " + k)); });
-      var tl = el("span", "tick tl mono", String(i + 1).padStart(2, "0") + " / " + String(SECS.length).padStart(2, "0"));
+      var tl = el("span", "tick tl mono", "Stop " + String(i + 1).padStart(2, "0") + " / " + String(SECS.length).padStart(2, "0"));
       var tr = el("span", "tick tr mono", S.kick); sec.appendChild(tl); sec.appendChild(tr);
       var sc = el("div", "scene"); sc.setAttribute("aria-hidden", "true"); sec.appendChild(sc);
       try { S.draw(sc); } catch (e) { console.error(e); }
@@ -474,21 +474,23 @@
       sec.appendChild(tx);
       plane.appendChild(sec); secEls.push(sec);
       tops.push(i * (H + GAP));
+      station(sec, i);
     });
+    buildRail();
     // chrome
     var bar = el("div", "wbar"), co = el("div", "co"), ci = el("i", "", "EC"), cw = el("div");
-    cw.appendChild(el("span", "mono", "Now passing")); var cb = el("b", "", ""); cb.id = "co-t"; cb.setAttribute("aria-live", "polite"); cw.appendChild(cb);
+    cw.appendChild(el("span", "mono", "Now arriving")); var cb = el("b", "", ""); cb.id = "co-t"; cb.setAttribute("aria-live", "polite"); cw.appendChild(cb);
     co.appendChild(ci); co.appendChild(cw); bar.appendChild(co);
     var ex = el("button", "btn", "Exit"); ex.id = "exit"; ex.type = "button"; ex.addEventListener("click", exitWorld); bar.appendChild(ex);
     world.appendChild(bar);
-    var side = el("nav", "side"); side.setAttribute("aria-label", "Jump to a part");
+    var side = el("nav", "side"); side.setAttribute("aria-label", "Stops");
     SECS.forEach(function (S, i) {
       var b = el("button"); b.type = "button"; b.appendChild(el("span", "", S.label)); b.setAttribute("aria-label", S.label);
       b.addEventListener("click", function () { goTo(focusOf(i)); }); side.appendChild(b);
     });
     world.appendChild(side);
     var cue = el("div", "wcue"); cue.id = "wcue";
-    var mo = el("span", "mouse"); cue.appendChild(mo); cue.appendChild(el("span", "mono", "Scroll down")); cue.appendChild(el("span", "chev"));
+    var mo = el("span", "mouse"); cue.appendChild(mo); cue.appendChild(el("span", "mono", "Scroll to ride")); cue.appendChild(el("span", "chev"));
     world.appendChild(cue);
     body.appendChild(world);
     minP = focusOf(0); maxP = focusOf(SECS.length - 1);
@@ -497,13 +499,51 @@
   }
   function focusOf(i) { return tops[i] + H - 250; }
 
+  /* ---------- the line: track, train, a station at each stop ---------- */
+  var TX = 1040, TW = 64, TRAIN_BACK = 700, TRAIN_NOSE = 40;
+  function buildRail() {
+    var total = tops[tops.length - 1] + H;
+    var tr = el("div", "track"); tr.setAttribute("aria-hidden", "true");
+    place(tr, TX, -1800, TW, total + 3600); plane.appendChild(tr);
+    // the train rides with you: its nose sits just past the middle of the screen, its cars trail off into the distance
+    train = el("div", "g3 train"); train.setAttribute("aria-hidden", "true");
+    var cx = TX + 10, cw = TW - 20, y = TRAIN_BACK + TRAIN_NOSE;
+    box(train, cx + 4, y - 26, cw - 8, 26, 16, "m-nose");   // nose tip
+    box(train, cx + 1, y - 66, cw - 2, 40, 28, "m-nose");   // nose
+    y -= 66;
+    for (var c = 0; c < 4; c++) {
+      var L = c === 3 ? 150 : 170;
+      box(train, cx, y - L, cw, L, 36, "m-train");
+      y -= L + 8;
+    }
+    plane.appendChild(train);
+  }
+  function station(sec, i) {
+    var sc = el("div", "scene stn"); sc.setAttribute("aria-hidden", "true");
+    box(sc, 1004, 150, 30, 640, 8, "m-platform");                 // platform along the track
+    var y = H - 300, ph = 64, sw = 230, cx = TX + TW / 2;
+    [cx - 92, cx + 92].forEach(function (x) {                       // two posts
+      var p = el("i", "f post"); place(p, x - 3, y - (ph + 58), 6, ph + 58);
+      p.style.transform = "rotateX(-90deg)"; sc.appendChild(p);
+    });
+    var sg = el("div", "f sign"); place(sg, cx - sw / 2, y - 58, sw, 58);
+    sg.style.transform = "translateZ(" + ph + "px) rotateX(-90deg)";
+    sg.appendChild(el("span", "mono", "Stop " + String(i + 1).padStart(2, "0")));
+    sg.appendChild(el("b", "", SECS[i].label));
+    var nx = el("span", "nx mono");
+    nx.appendChild(el("i", "", i > 0 ? "\u2190 " + SECS[i - 1].label : ""));
+    nx.appendChild(el("i", "", i < SECS.length - 1 ? SECS[i + 1].label + " \u2192" : "Last stop"));
+    sg.appendChild(nx);
+    sc.appendChild(sg); sec.appendChild(sc);
+  }
+
   /* ---------- input: wheel, touch, keys ---------- */
   var lastTouch = null, touchV = 0, lastT = 0;
   function hideCue() { var c = d.getElementById("wcue"); if (c && !c._gone) { c._gone = true; c.classList.add("gone"); } }
   function nudge(dy) {
     hideCue();
     if (RM) { pos = clamp(pos + dy, minP - 80, maxP + 80); return; }
-    vel = clamp(vel + dy * 0.08, -60, 60);
+    vel = clamp(vel + dy * 0.1, -90, 90);
   }
   function bindInput() {
     world.addEventListener("wheel", function (e) {
@@ -518,7 +558,7 @@
       var y = e.touches[0].clientY, dy = (lastTouch - y) * 1.6 / K, now = performance.now(), dt = Math.max(now - lastT, 1);
       pos += dy; touchV = touchV * 0.6 + (dy / dt * 16) * 0.4; lastTouch = y; lastT = now;
     }, { passive: false });
-    world.addEventListener("touchend", function () { if (lastTouch != null && !RM) vel = clamp(touchV, -70, 70); lastTouch = null; });
+    world.addEventListener("touchend", function () { if (lastTouch != null && !RM) vel = clamp(touchV * 1.2, -100, 100); lastTouch = null; });
     world.addEventListener("keydown", function (e) {
       var k = e.key;
       if (k === "Escape") { e.preventDefault(); exitWorld(); return; }
@@ -572,8 +612,9 @@
       }
       if (Math.abs(vel) < 0.01) vel = 0;
     }
-    var lean = RM ? 0 : clamp(vel * 0.12, -5, 5);
+    var lean = RM ? 0 : clamp(vel * 0.07, -5, 5);
     plane.style.transform = "translateX(-50%) scale(" + K.toFixed(4) + ") rotateX(" + (52 + lean).toFixed(2) + "deg) translateY(" + (-pos).toFixed(1) + "px)";
+    if (train) train.style.transform = "translateY(" + (pos - TRAIN_BACK).toFixed(1) + "px)" + (RM ? "" : " translateZ(" + (Math.sin(Date.now() / 140) * Math.min(Math.abs(vel), 40) * 0.012).toFixed(2) + "px)");
     for (var i = 0; i < secEls.length; i++) {
       var r = tops[i] - pos, off = r > 950 || r + H < -2600;
       if (secEls[i]._off !== off) { secEls[i]._off = off; secEls[i].classList.toggle("off", off); }
@@ -605,7 +646,7 @@
     if (!built) buildWorld();
     layout();
     body.classList.add("world");
-    if (location.hash !== "#doom") { try { history.replaceState(null, "", "#doom"); } catch (e) {} }
+    if (location.hash !== "#train") { try { history.replaceState(null, "", "#train"); } catch (e) {} }
     active = -1;
     var cue = d.getElementById("wcue"); if (cue) { cue._gone = false; cue.classList.remove("gone"); }
     if (RM) { pos = minP; vel = 0; }
@@ -624,7 +665,7 @@
   }
   window.World = { enter: enter, exit: exitWorld };
 
-  if (location.hash === "#doom") {
+  if (location.hash === "#train" || location.hash === "#doom") {
     // arrive still covered in blue from the other page, then drain into the world
     if (RM) { html.classList.remove("arriving"); enter(); }
     else { flood(function () { html.classList.remove("arriving"); enter(); }, null, true); }

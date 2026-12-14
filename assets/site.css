@@ -173,13 +173,10 @@ p,ul,ol{margin:0}
 
 /* ---------- 3D teaser ---------- */
 .teaser{display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap}
-.cube3{width:150px;height:150px;perspective:600px;flex:none}
-.cube3 .cb{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:spin3 14s linear infinite}
-.cube3 .cb i{position:absolute;inset:0;border:2px solid rgb(244 246 255/.85);background:rgb(244 246 255/.06)}
-.cube3 .cb i:nth-child(1){transform:translateZ(75px)}.cube3 .cb i:nth-child(2){transform:rotateY(180deg) translateZ(75px)}
-.cube3 .cb i:nth-child(3){transform:rotateY(90deg) translateZ(75px)}.cube3 .cb i:nth-child(4){transform:rotateY(-90deg) translateZ(75px)}
-.cube3 .cb i:nth-child(5){transform:rotateX(90deg) translateZ(75px)}.cube3 .cb i:nth-child(6){transform:rotateX(-90deg) translateZ(75px)}
-@keyframes spin3{from{transform:rotateX(-24deg) rotateY(0)}to{transform:rotateX(-24deg) rotateY(360deg)}}
+.train-art{width:340px;max-width:100%;flex:none;color:#f4f6ff;overflow:visible}
+.train-art g{animation:ride 2.6s ease-in-out infinite}
+@keyframes ride{0%,100%{transform:translateX(-6px)}50%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.train-art g{animation:none}}
 
 /* ---------- experience ---------- */
 .jobs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -330,7 +327,7 @@ html.arriving body::before{content:"";position:fixed;inset:0;z-index:149;backgro
 #burst{position:fixed;inset:0;z-index:140;pointer-events:none;width:100%;height:100%}
 
 /* ======================================================
-   DOOM SCROLL: a tilted 3D world
+   BULLET TRAIN: a tilted 3D world
    ====================================================== */
 #world{position:fixed;inset:0;z-index:100;display:none;overflow:hidden;background:#03050d;color:var(--w);touch-action:none;overscroll-behavior:contain}
 body.world{overflow:hidden}
@@ -338,7 +335,7 @@ body.world #world{display:block}
 #sky{position:absolute;inset:0;width:100%;height:100%}
 .stage{position:absolute;inset:0;overflow:hidden;perspective:1800px;perspective-origin:50% 26%}
 .plane{position:absolute;left:50%;top:72%;width:1000px;transform-origin:50% 0;transform-style:preserve-3d;will-change:transform}
-.sec{position:relative;height:900px;margin-bottom:620px;transform-style:preserve-3d;color:var(--w)}
+.sec{position:relative;height:900px;margin-bottom:280px;transform-style:preserve-3d;color:var(--w)}
 .sec:last-child{margin-bottom:0}
 .sec.off{visibility:hidden}
 .slab{position:absolute;inset:0;border:1px solid rgb(244 246 255/.25)}
@@ -346,7 +343,6 @@ body.world #world{display:block}
 .sec .eg.fr{left:0;top:100%;width:100%;height:46px;transform-origin:50% 0;transform:rotateX(-90deg)}
 .sec .eg.lf{left:0;top:0;width:46px;height:100%;transform-origin:0 50%;transform:rotateY(90deg);background:#03071a}
 .sec .eg.rt{left:100%;top:0;width:46px;height:100%;transform-origin:0 50%;transform:rotateY(90deg);background:#03071a}
-.sec:not(:last-child)::after{content:"";position:absolute;left:50%;top:100%;width:6px;height:620px;margin-left:-3px;background:repeating-linear-gradient(to bottom,rgb(142 168 255/.9) 0 22px,transparent 22px 48px)}
 .t-navy .slab{background:linear-gradient(rgb(244 246 255/.07) 1px,transparent 1px) 0 0/50px 50px,linear-gradient(90deg,rgb(244 246 255/.07) 1px,transparent 1px) 0 0/50px 50px,linear-gradient(#13246b,#0a1640)}
 .t-blue .slab{background:radial-gradient(rgb(244 246 255/.22) 1.6px,transparent 2px) 0 0/34px 34px,linear-gradient(#2a52ee,#1e44d8)}
 .t-white .slab{background:linear-gradient(rgb(10 22 64/.08) 1px,transparent 1px) 0 0/50px 50px,linear-gradient(90deg,rgb(10 22 64/.08) 1px,transparent 1px) 0 0/50px 50px,linear-gradient(#ffffff,#e4e9f8)}
@@ -409,6 +405,27 @@ body.world #world{display:block}
   --front:radial-gradient(rgb(255 226 150/.85) 1px,transparent 1.6px) 0 0/8px 9px,linear-gradient(#1a2a66,#0b1544);
   --side:radial-gradient(rgb(255 226 150/.55) 1px,transparent 1.6px) 0 0/8px 9px,linear-gradient(#111e50,#070e33);
   --side2:radial-gradient(rgb(255 226 150/.7) 1px,transparent 1.6px) 0 0/8px 9px,linear-gradient(#15245c,#09123d)}
+/* the line */
+.track{position:absolute;pointer-events:none;
+  background:linear-gradient(90deg,transparent 0 12px,#c9d3f5 12px 16px,transparent 16px 48px,#c9d3f5 48px 52px,transparent 52px),
+    repeating-linear-gradient(to bottom,#3a4675 0 8px,transparent 8px 26px),
+    linear-gradient(90deg,transparent 0 4px,rgb(20 30 70/.85) 4px 60px,transparent 60px)}
+.m-train{--top:linear-gradient(90deg,#e8edfb 0 38%,#2a50ea 38% 62%,#e8edfb 62%);
+  --front:linear-gradient(#f4f6ff 0 30%,#0b1648 30% 58%,#f4f6ff 58% 76%,#2a50ea 76% 86%,#f4f6ff 86%);
+  --side:linear-gradient(270deg,#cfd7f1 0 12%,#0b1648 12% 40%,#cfd7f1 40% 62%,#1e42cf 62% 74%,#cfd7f1 74%);
+  --side2:linear-gradient(90deg,#dbe1f5 0 12%,#0b1648 12% 40%,#dbe1f5 40% 62%,#1e42cf 62% 74%,#dbe1f5 74%)}
+.m-nose{--top:linear-gradient(90deg,#f4f6ff 0 38%,#2a50ea 38% 62%,#f4f6ff 62%);
+  --front:linear-gradient(#0b1648 0 46%,#f4f6ff 46% 70%,#2a50ea 70% 84%,#f4f6ff 84%);
+  --side:linear-gradient(270deg,#cfd7f1 0 30%,#1e42cf 30% 44%,#cfd7f1 44%);
+  --side2:linear-gradient(90deg,#dbe1f5 0 30%,#1e42cf 30% 44%,#dbe1f5 44%)}
+.m-platform{--top:linear-gradient(90deg,#d9dde6 0 82%,#f2c94c 82% 92%,#d9dde6 92%);--front:#9fa6ba;--side:#7d859c;--side2:#8e96ab}
+.stn .post{transform-origin:50% 100%;background:#c9d3f5}
+.stn .sign{transform-origin:50% 100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;padding:6px 10px 0;
+  background:#f4f6ff;color:#0a1640;border-radius:4px;box-shadow:inset 0 -14px 0 #1e42cf;text-align:center;overflow:hidden}
+.stn .sign .mono{font-size:9px;letter-spacing:.12em;color:#2a50ea;line-height:1}
+.stn .sign b{font-size:19px;letter-spacing:-.02em;line-height:1.05;white-space:nowrap}
+.stn .sign .nx{display:flex;justify-content:space-between;width:100%;margin-top:auto;height:14px;align-items:center;font-size:8px;letter-spacing:.06em;color:#f4f6ff}
+.stn .sign .nx i{font-style:normal;white-space:nowrap}
 .oct{--sh:0}
 .oct>.of{transform-origin:50% 100%;background:linear-gradient(rgb(0 0 0/var(--sh)),rgb(0 0 0/var(--sh))),linear-gradient(90deg,rgb(244 246 255/.35) 1px,transparent 1px) 0 0/9.6px 100%,repeating-linear-gradient(#cdd5ea 0 5px,#16245a 5px 21px)}
 .oct>.ot{background:#dfe4f2;clip-path:polygon(29.29% 0,70.71% 0,100% 29.29%,100% 70.71%,70.71% 100%,29.29% 100%,0 70.71%,0 29.29%)}
