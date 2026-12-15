@@ -294,27 +294,24 @@
 
   var LINKEDIN = "https://www.linkedin.com/in/enoch-cheng-canada";
   var STOPS = [
-    { id: "home", name: "Union Station", scene: null },
-    { id: "work", name: "Work", when: "Toronto · Richmond Hill", kick: "Toronto · Richmond Hill", h: "Work", chips: ["Brookfield Corporation", "RIDC", "Z&C CPA"], go: null, scene: sceneDowntown,
-      facts: [["Brookfield Corporation", "Tax Analyst Intern, Fall 2026, in Toronto. Prepared quarterly tax provisions, answered CRA audit queries, and helped move tax provision reporting from IFRS to US GAAP during a major restructuring."],
-        ["RIDC", "Tax Analyst, Winter 2026, in Toronto. Prepared T5013 and T2 returns for large real estate structures, researched U.S. tax nexus rules, and built Python and Excel macros for data validation."],
-        ["Z&C CPA", "Tax and Payroll Administrator in Richmond Hill. Handled 30+ personal and small business tax files, joined a CPA at client meetings, and ran bi-weekly payroll, ROEs and T4s."]] },
-    { id: "school", name: "School", when: "Graduating 2029", kick: "University of Waterloo", h: "University of Waterloo", chips: ["AFM · Data analytics", "GBB · Quantify · CS Club", "Case competitions", "$30K+ raised"], go: null, scene: sceneCampus,
-      facts: [["Awards", "President's Scholarship of Distinction and the Andrea Linhofer Scholarship."],
-        ["The program", "Accounting and Financial Management (BAFM), Advanced Data Analytics stream. Co-op, graduating 2029, with an exchange at CUHK in Fall 2027."],
-        ["Case competitions", "6 so far: UW Accounting Conference, Ace Nationals, Accounting for Sustainability, a management consulting case competition, and stock pitches for the Waterloo Finance Association and the Financial Risk Management Association."],
-        ["Clubs", "GBB President and Chapter Leader, UW Quantify Sponsorship Coordinator and CS Club External Affairs Coordinator. Over $30K raised across GBB and UW Quantify."]] },
-    { id: "interests", name: "Interests", when: "Outside work", kick: "Outside work", h: "Interests", chips: ["Aviation", "Baking", "Skiing", "Investing", "Star Wars", "Gaming"], go: null, scene: sceneMidtown, facts: [] },
-    { id: "contact", name: "The End", when: "Last stop", kick: "Last stop", h: "Let's chat.", chips: ["English", "French", "Mandarin"], go: ["Message me on LinkedIn", LINKEDIN, true], scene: sceneTerminal, facts: [] }
+    { id: "home", name: "Central Station", scene: null },
+    { id: "work", name: "Toronto", when: "Work", kick: "Toronto \u00b7 Work", h: "Where I\u2019ve worked", go: null, scene: sceneDowntown,
+      facts: [["Brookfield Corporation", "Fall 2026 \u00b7 Toronto", "Ask me what a global finance team looks like from the inside."],
+        ["RIDC", "Winter 2026 \u00b7 Toronto", "Ask me about the Python I wrote to check real estate data."],
+        ["Z&C CPA", "Richmond Hill \u00b7 where it started", "30+ client files and a seat at client meetings."]] },
+    { id: "school", name: "Waterloo", when: "School", kick: "Waterloo \u00b7 School", h: "Where I\u2019m learning", go: null, scene: sceneCampus,
+      facts: [["University of Waterloo", "AFM \u00b7 Data analytics \u00b7 Class of 2029", "Accounting and finance, with code on the side. Hong Kong (CUHK) for Fall 2027."],
+        ["Case competitions", "6 so far", "Accounting, consulting and stock pitches. Ask me which one I\u2019d do again."],
+        ["Clubs", "GBB \u00b7 UW Quantify \u00b7 CS Club", "President of GBB, and I reach out to companies for UW Quantify\u2019s sponsorships. Over $30K raised between them."]] },
+    { id: "contact", name: "The End", when: "Last stop", kick: "Last stop", h: "Let\u2019s chat.", chips: ["English", "French", "Mandarin"], go: ["Message me on LinkedIn", LINKEDIN, true], scene: sceneTerminal, facts: [] }
   ];
-  // interests pass the window while the train keeps moving; `leg` is the stop the train is heading to
+  // interests: after Waterloo you ride in the driver's cab and pick the track to each one
   var INTERESTS = [
-    { id: "aviation", leg: "interests", h: "Aviation", t: "Favourite fighter: the JAS 39E Gripen E" },
-    { id: "baking", leg: "interests", h: "Baking", t: "Favourite to make: macarons" },
-    { id: "skiing", leg: "interests", h: "Skiing", t: "Canadian, eh" },
-    { id: "investing", leg: "contact", h: "Investing", t: "Favourite stock: Cameco. \u201cWonderful company.\u201d (The chart is illustrative.)" },
-    { id: "starwars", leg: "contact", h: "Star Wars", t: "A huge Star Wars fan" },
-    { id: "gaming", leg: "contact", h: "Gaming", t: "Strategy and competitive games" }
+    { id: "aviation", h: "Aviation", track: "Airport", t: "Favourite fighter: the JAS 39E Gripen E" },
+    { id: "baking", h: "Baking", track: "Bakery", t: "Favourite to make: macarons" },
+    { id: "skiing", h: "Skiing", track: "Slopes", t: "Canadian, eh" },
+    { id: "starwars", h: "Star Wars", track: "Galaxy", t: "A huge Star Wars fan" },
+    { id: "gaming", h: "Gaming", track: "Arcade", t: "Strategy and competitive games" }
   ];
   var LAST = STOPS.length - 1, GAPX = 9000;
   function X(k) { return k * GAPX; }
@@ -533,8 +530,8 @@
     card.className = "card"; card.textContent = "";
     card.appendChild(el("span", "mono", "Stop " + two(i) + " / " + two(LAST) + " · " + S.kick));
     card.appendChild(el("h2", "", S.h));
-    if (S.chips.length) { var ch = el("div", "chips"); S.chips.forEach(function (c) { ch.appendChild(el("span", "", c)); }); card.appendChild(ch); }
-    if (S.facts && S.facts.length) { var fl = el("ul", "facts"); S.facts.forEach(function (f) { var li = el("li"); li.appendChild(el("b", "", f[0])); li.appendChild(el("span", "", " " + f[1])); fl.appendChild(li); }); card.appendChild(fl); }
+    if (S.chips && S.chips.length) { var ch = el("div", "chips"); S.chips.forEach(function (c) { ch.appendChild(el("span", "", c)); }); card.appendChild(ch); }
+    if (S.facts && S.facts.length) { var fl = el("ul", "facts"); S.facts.forEach(function (f) { var li = el("li"); li.appendChild(el("b", "", f[0])); li.appendChild(el("span", "", " " + f[1] + (f[2] ? ". " + f[2] : ""))); fl.appendChild(li); }); card.appendChild(fl); }
     var ac = el("div", "acts");
     if (S.go) { var a = el("a", "go", S.go[0] + " →"); a.href = S.go[1]; if (S.go[2]) { a.target = "_blank"; a.rel = "noopener"; } ac.appendChild(a); }
     var nb = el("button", "nextb", i < LAST ? "Next stop: " + STOPS[i + 1].name : "Back to the site"); nb.type = "button";
@@ -760,7 +757,7 @@
 
   /* ---------- in and out ---------- */
   /* ---------- the 3D journey (falls back to the 2D ride above) ---------- */
-  var T3URL = new URL("assets/train.js?v=19", location.href).href, t3stop = null, t3root = null;
+  var T3URL = new URL("assets/train.js?v=20", location.href).href, t3stop = null, t3root = null;
   function webgl() { try { var c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"))); } catch (e) { return false; } }
   function prefetch3() { if (prefetch3.done || RM) return; prefetch3.done = true; var l = el("link"); l.rel = "modulepreload"; l.href = T3URL; document.head.appendChild(l); }
   $$("[data-doom]").forEach(function (a) { a.addEventListener("pointerenter", prefetch3); a.addEventListener("focus", prefetch3); });
