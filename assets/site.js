@@ -317,7 +317,7 @@
         ["The program", "Accounting and Financial Management (BAFM), Advanced Data Analytics stream. Co-op, graduating 2029, with an exchange at CUHK in Fall 2027."],
         ["Case competitions", "6 so far: UW Accounting Conference, Ace Nationals, Accounting for Sustainability, a management consulting case competition, and stock pitches for the Waterloo Finance Association and the Financial Risk Management Association."],
         ["Clubs", "GBB President and Chapter Leader, UW Quantify Sponsorship Coordinator and CS Club External Affairs Coordinator. Over $30K raised across GBB and UW Quantify."]] },
-    { id: "contact", name: "Say hello", when: "Last stop", kick: "Last stop", h: "Let's talk.", chips: ["English", "French", "Mandarin"], go: ["Message me on LinkedIn", LINKEDIN, true], scene: sceneTerminal, facts: [] }
+    { id: "contact", name: "The End", when: "Last stop", kick: "Last stop", h: "Let's talk.", chips: ["English", "French", "Mandarin"], go: ["Message me on LinkedIn", LINKEDIN, true], scene: sceneTerminal, facts: [] }
   ];
   // interests pass the window while the train keeps moving; `leg` is the stop the train is heading to
   var INTERESTS = [
@@ -772,7 +772,7 @@
 
   /* ---------- in and out ---------- */
   /* ---------- the 3D journey (falls back to the 2D ride above) ---------- */
-  var T3URL = new URL("assets/train.js?v=14", location.href).href, t3stop = null, t3root = null;
+  var T3URL = new URL("assets/train.js?v=15", location.href).href, t3stop = null, t3root = null;
   function webgl() { try { var c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"))); } catch (e) { return false; } }
   function prefetch3() { if (prefetch3.done || RM) return; prefetch3.done = true; var l = el("link"); l.rel = "modulepreload"; l.href = T3URL; document.head.appendChild(l); }
   $$("[data-doom]").forEach(function (a) { a.addEventListener("pointerenter", prefetch3); a.addEventListener("focus", prefetch3); });
