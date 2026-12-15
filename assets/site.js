@@ -760,7 +760,7 @@
 
   /* ---------- in and out ---------- */
   /* ---------- the 3D journey (falls back to the 2D ride above) ---------- */
-  var T3URL = new URL("assets/train.js?v=18", location.href).href, t3stop = null, t3root = null;
+  var T3URL = new URL("assets/train.js?v=19", location.href).href, t3stop = null, t3root = null;
   function webgl() { try { var c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"))); } catch (e) { return false; } }
   function prefetch3() { if (prefetch3.done || RM) return; prefetch3.done = true; var l = el("link"); l.rel = "modulepreload"; l.href = T3URL; document.head.appendChild(l); }
   $$("[data-doom]").forEach(function (a) { a.addEventListener("pointerenter", prefetch3); a.addEventListener("focus", prefetch3); });
