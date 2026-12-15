@@ -294,23 +294,39 @@
 
   var LINKEDIN = "https://www.linkedin.com/in/enoch-cheng-canada";
   var STOPS = [
-    { id: "home", name: "Enoch Cheng", scene: null },
-    { id: "gta", name: "Greater Toronto Area", when: "Home", kick: "Where I grew up", h: "Greater Toronto Area", chips: ["North York", "Markham", "Newmarket", "Aurora"], go: null, scene: sceneMidtown },
-    { id: "waterloo", name: "Waterloo", when: "2024", kick: "University of Waterloo", h: "Waterloo", chips: ["AFM · Data analytics", "GBB · Quantify · CS Club", "Case competitions", "$30K+ raised"], go: ["See Waterloo", "waterloo.html"], scene: sceneCampus },
-    { id: "zc", name: "Z&C CPA", when: "2025", kick: "Summer 2025 · Richmond Hill", h: "Z&C CPA Professional Corporation", chips: ["Small accounting firm", "30+ client files", "Payroll"], go: ["Learn more", "experience.html#taxpdf"], scene: sceneOffice },
-    { id: "ridc", name: "RIDC", when: "2026", kick: "Winter 2026 · Toronto", h: "RIDC", chips: ["Real estate structures", "Python + Excel automation"], go: ["Learn more", "experience.html#ridc"], scene: sceneMidtown },
-    { id: "brookfield", name: "Brookfield", when: "2026", kick: "Fall 2026 · Toronto", h: "Brookfield", chips: ["Tax provisions", "IFRS to US GAAP"], go: ["Learn more", "experience.html#brookfield"], scene: sceneDowntown },
-    { id: "aviation", name: "Aviation", when: "Interest", kick: "Interest · Aviation", h: "Aviation", chips: ["Favourite fighter: JAS 39E Gripen E"], go: null, scene: sceneOpen },
-    { id: "baking", name: "Baking", when: "Interest", kick: "Interest · Baking", h: "Baking", chips: ["Favourite to make: macarons"], go: null, scene: sceneOpen },
-    { id: "travel", name: "Travelling", when: "Interest", kick: "Interest · Travelling", h: "Travelling", chips: ["Favourite airliner: Boeing 757"], go: null, scene: sceneOpen },
-    { id: "kbbq", name: "Korean BBQ", when: "Interest", kick: "Interest · Food", h: "Korean BBQ", chips: ["Sit down, grill at the table"], go: null, scene: sceneOpen },
-    { id: "skiing", name: "Skiing", when: "Interest", kick: "Interest · Skiing", h: "Skiing", chips: ["Canadian, eh"], go: null, scene: sceneOpen },
-    { id: "investing", name: "Investing", when: "Interest", kick: "Interest · Investing", h: "Investing", chips: ["Favourite stock: Cameco", "\u201cWonderful company\u201d"], go: null, scene: sceneOpen },
-    { id: "rainy", name: "Rainy days", when: "Interest", kick: "Interest · Weather", h: "I'm a rainy day type of guy.", chips: [], go: null, scene: sceneOpen },
-    { id: "shenyang", name: "Shenyang", when: "Roots", kick: "Liaoning, China", h: "Family roots in Shenyang", chips: [], go: null, scene: sceneOpen },
-    { id: "starwars", name: "Star Wars", when: "Interest", kick: "Interest · Film", h: "A huge Star Wars fan", chips: [], go: null, scene: sceneOpen },
-    { id: "gaming", name: "Gaming", when: "Interest", kick: "Interest · Games", h: "Strategy and competitive games", chips: [], go: null, scene: sceneOpen },
-    { id: "contact", name: "Say hello", when: "Any time", kick: "Last stop", h: "Let's talk.", chips: [], go: ["LinkedIn", LINKEDIN, true], scene: sceneTerminal }
+    { id: "home", name: "Union Station", scene: null },
+    { id: "brookfield", name: "Brookfield", when: "Fall 2026", kick: "Fall 2026 · Toronto", h: "Brookfield Corporation", chips: ["Tax Analyst Intern", "Tax provisions", "IFRS to US GAAP"], go: null, scene: sceneDowntown,
+      facts: [["The role", "Tax Analyst Intern at Brookfield Corporation, Fall 2026, in Toronto."],
+        ["CRA audits", "Answered CRA audit queries by pulling documentation, reconciling figures and organizing legal documents."],
+        ["Tax provisions", "Prepared quarterly tax provisions for financial statement reporting, including deferred tax assets and liabilities."],
+        ["IFRS to US GAAP", "Helped move tax provision reporting from IFRS to US GAAP, analyzing legal and organizational structures during a major public corporate restructuring."]] },
+    { id: "ridc", name: "RIDC", when: "Winter 2026", kick: "Winter 2026 · Toronto", h: "RIDC", chips: ["Tax Analyst", "Real estate structures", "Python and Excel"], go: null, scene: sceneMidtown,
+      facts: [["The role", "Tax Analyst at RIDC, Winter 2026, in Toronto."],
+        ["T5013 and T2 returns", "Prepared T5013 partnership returns and T2 returns for large real estate investment structures, with 100% compliance."],
+        ["U.S. tax nexus", "Researched U.S. tax nexus rules to find state filing thresholds."],
+        ["Python and Excel", "Built Python and Excel macros that automate data validation and nil roll forwards for multi-million-dollar asset portfolios."]] },
+    { id: "gta", name: "Greater Toronto Area", when: "Home", kick: "Where I grew up", h: "Greater Toronto Area", chips: ["North York", "Markham", "Newmarket", "Aurora"], go: null, scene: sceneMidtown,
+      facts: [["North York", ""], ["Markham", ""], ["Newmarket", ""], ["Aurora", ""]] },
+    { id: "zc", name: "Z&C CPA", when: "Richmond Hill", kick: "Richmond Hill", h: "Z&C CPA Professional Corporation", chips: ["Tax and Payroll Administrator", "30+ client files", "Payroll"], go: null, scene: sceneOffice,
+      facts: [["The role", "Tax and Payroll Administrator at Z&C CPA Professional Corporation, a small accounting firm in Richmond Hill."],
+        ["30+ tax files", "Handled 30+ personal and small business tax files across Markham and Richmond Hill, including T1 and T2 filings."],
+        ["With clients", "Joined a CPA for client presentations and on-site consultations."],
+        ["Payroll", "Ran bi-weekly payroll and remittances, and used Excel to prepare ROEs and T4s."]] },
+    { id: "waterloo", name: "Waterloo", when: "Graduating 2029", kick: "University of Waterloo", h: "University of Waterloo", chips: ["AFM · Data analytics", "GBB · Quantify · CS Club", "Case competitions", "$30K+ raised"], go: null, scene: sceneCampus,
+      facts: [["Awards", "President's Scholarship of Distinction and the Andrea Linhofer Scholarship."],
+        ["The program", "Accounting and Financial Management (BAFM), Advanced Data Analytics stream. Co-op, graduating 2029, with an exchange at CUHK in Fall 2027."],
+        ["Case competitions", "6 so far: UW Accounting Conference, Ace Nationals, Accounting for Sustainability, a management consulting case competition, and stock pitches for the Waterloo Finance Association and the Financial Risk Management Association."],
+        ["Clubs", "GBB President and Chapter Leader, UW Quantify Sponsorship Coordinator and CS Club External Affairs Coordinator. Over $30K raised across GBB and UW Quantify."]] },
+    { id: "contact", name: "Say hello", when: "Last stop", kick: "Last stop", h: "Let's talk.", chips: ["English", "French", "Mandarin"], go: ["Message me on LinkedIn", LINKEDIN, true], scene: sceneTerminal, facts: [] }
+  ];
+  // interests pass the window while the train keeps moving; `leg` is the stop the train is heading to
+  var INTERESTS = [
+    { id: "aviation", leg: "waterloo", h: "Aviation", t: "Favourite fighter: the JAS 39E Gripen E" },
+    { id: "baking", leg: "waterloo", h: "Baking", t: "Favourite to make: macarons" },
+    { id: "skiing", leg: "waterloo", h: "Skiing", t: "Canadian, eh" },
+    { id: "investing", leg: "contact", h: "Investing", t: "Favourite stock: Cameco. \u201cWonderful company.\u201d (The chart is illustrative.)" },
+    { id: "starwars", leg: "contact", h: "Star Wars", t: "A huge Star Wars fan" },
+    { id: "gaming", leg: "contact", h: "Gaming", t: "Strategy and competitive games" }
   ];
   var LAST = STOPS.length - 1, GAPX = 9000;
   function X(k) { return k * GAPX; }
@@ -331,7 +347,7 @@
   /* ---------- build ---------- */
   function boardRow(cells, target, status) {
     var r = el(target != null ? "button" : "div", "row");
-    if (target != null) { r.type = "button"; r.addEventListener("click", function () { boardTo(target); }); r.setAttribute("aria-label", "Ride to " + cells[1]); }
+    if (target != null) { r.type = "button"; r.addEventListener("click", function () { boardTo(target); }); r.setAttribute("aria-label", "Board the train"); }
     cells.forEach(function (t, j) { var c = el("span", "fl c" + j); c.setAttribute("data-t", t); c.textContent = t; r.appendChild(c); });
     if (status) r.classList.add(status);
     return r;
@@ -356,20 +372,17 @@
     var lv = el("button", "leave", "Back to the site"); lv.type = "button"; lv.addEventListener("click", exitRide); top.appendChild(lv);
     hall.appendChild(top);
     var hero = el("div", "hhero");
-    hero.appendChild(el("span", "mono", "Welcome aboard"));
-    hero.appendChild(el("h2", "", "Hi, I'm Enoch."));
-    hero.appendChild(el("p", "", "Take the whole line, or pick a stop from the boards."));
     var bt = el("button", "btn solid boardbtn", "Board the train"); bt.type = "button"; bt.addEventListener("click", function () { boardTo(1); });
     hero.appendChild(bt);
     hall.appendChild(hero);
     var boards = el("div", "boards");
     var dep = [];
-    for (var i = 1; i <= LAST; i++) dep.push(boardRow([STOPS[i].when, STOPS[i].name, String(i), i === 1 ? "Boarding" : "On time"], i, i === 1 ? "now" : ""));
+    for (var i = 1; i <= LAST; i++) dep.push(boardRow([STOPS[i].when, STOPS[i].name, String(i), STOPS[i].id === "gta" ? "Boarding" : "On time"], i, STOPS[i].id === "gta" ? "now" : ""));
     boards.appendChild(boardEl("Departures", "出发 · Départs", dep));
     boards.appendChild(boardEl("Arrivals", "到达 · Arrivées", [
-      boardRow(["Fall 2027", "Hong Kong", "6", "Expected"], 6),
+      boardRow(["Fall 2027", "Hong Kong", "–", "Expected"], null),
       boardRow(["2029", "Graduation", "–", "Expected"], null, "dim"),
-      boardRow(["Any time", "You", "8", "Say hello"], 8, "now")
+      boardRow(["Any time", "You", "–", "Say hello"], null, "now")
     ]));
     hall.appendChild(boards);
     ride.appendChild(hall);
@@ -448,6 +461,7 @@
 
   /* ---------- boarding ---------- */
   function boardTo(target) {
+    target = 1; // every ride starts at the first stop: no skipping ahead
     clearLater();
     var to = d.getElementById("tk-to"); if (to) to.textContent = STOPS[target].name;
     seq._target = target;
@@ -485,7 +499,7 @@
     cur = 0; camX = X(0); lastCam = camX; spd = 0; travel = null;
     marks(target);
     fillMoving(target, 0);
-    setLed("Welcome aboard · 欢迎 · Bienvenue · This train runs to " + STOPS[target].name);
+    setLed("Next stop: " + STOPS[target].name);
     if (RM) { camX = X(target); arrive(target); return; }
     later(function () { toast("Doors closing", 1300); }, 500);
     later(function () { go(target); }, 1900);
@@ -506,7 +520,7 @@
     return s + 0.5 * v * p.td;
   }
   function go(i) {
-    if (mode !== "cabin" || travel || i < 1 || i > LAST || i === cur) return;
+    if (mode !== "cabin" || travel || i < 1 || i > LAST || i !== cur + 1) return;
     var D = X(i) - camX, n = Math.abs(i - cur);
     if (RM) { camX = X(i); arrive(i); return; }
     var v = Math.max(3000, Math.abs(D) / 4.9);
@@ -532,6 +546,7 @@
     card.appendChild(el("span", "mono", "Stop " + two(i) + " / " + two(LAST) + " · " + S.kick));
     card.appendChild(el("h2", "", S.h));
     if (S.chips.length) { var ch = el("div", "chips"); S.chips.forEach(function (c) { ch.appendChild(el("span", "", c)); }); card.appendChild(ch); }
+    if (S.facts && S.facts.length) { var fl = el("ul", "facts"); S.facts.forEach(function (f) { var li = el("li"); li.appendChild(el("b", "", f[0])); li.appendChild(el("span", "", " " + f[1])); fl.appendChild(li); }); card.appendChild(fl); }
     var ac = el("div", "acts");
     if (S.go) { var a = el("a", "go", S.go[0] + " →"); a.href = S.go[1]; if (S.go[2]) { a.target = "_blank"; a.rel = "noopener"; } ac.appendChild(a); }
     var nb = el("button", "nextb", i < LAST ? "Next stop: " + STOPS[i + 1].name : "Back to the site"); nb.type = "button";
@@ -550,16 +565,13 @@
       var tag = (e.target && e.target.tagName) || "";
       if (k === " " && (tag === "BUTTON" || tag === "A")) return;
       if (k === "ArrowRight" || k === "ArrowDown" || k === "PageDown" || k === " ") { e.preventDefault(); go(cur + 1); }
-      else if (k === "ArrowLeft" || k === "ArrowUp" || k === "PageUp") { e.preventDefault(); go(cur - 1); }
-      else if (k === "Home") { e.preventDefault(); go(1); }
-      else if (k === "End") { e.preventDefault(); go(LAST); }
     });
     ride.addEventListener("wheel", function (e) {
       if (mode !== "cabin") return;
       e.preventDefault();
       if (travel || performance.now() < lockUntil) { wheelAcc = 0; return; }
       wheelAcc += e.deltaY * (e.deltaMode === 1 ? 16 : 1);
-      if (wheelAcc > 50) { wheelAcc = 0; go(cur + 1); } else if (wheelAcc < -50) { wheelAcc = 0; go(cur - 1); }
+      if (wheelAcc > 50) { wheelAcc = 0; go(cur + 1); } else if (wheelAcc < -50) wheelAcc = 0;
     }, { passive: false });
     var t0 = null;
     ride.addEventListener("touchstart", function (e) { if (e.touches.length === 1) t0 = [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true });
@@ -567,7 +579,7 @@
       if (!t0 || mode !== "cabin") return;
       var t = e.changedTouches[0], dx = t.clientX - t0[0], dy = t.clientY - t0[1]; t0 = null;
       var m = Math.abs(dx) > Math.abs(dy) ? -dx : -dy;
-      if (Math.abs(m) > 50 && !travel) go(cur + (m > 0 ? 1 : -1));
+      if (m > 50 && !travel) go(cur + 1);
     });
   }
 
@@ -760,7 +772,7 @@
 
   /* ---------- in and out ---------- */
   /* ---------- the 3D journey (falls back to the 2D ride above) ---------- */
-  var T3URL = new URL("assets/train.js?v=13", location.href).href, t3stop = null, t3root = null;
+  var T3URL = new URL("assets/train.js?v=14", location.href).href, t3stop = null, t3root = null;
   function webgl() { try { var c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"))); } catch (e) { return false; } }
   function prefetch3() { if (prefetch3.done || RM) return; prefetch3.done = true; var l = el("link"); l.rel = "modulepreload"; l.href = T3URL; document.head.appendChild(l); }
   $$("[data-doom]").forEach(function (a) { a.addEventListener("pointerenter", prefetch3); a.addEventListener("focus", prefetch3); });
@@ -777,7 +789,8 @@
       if (t3root !== root) return;
       t3stop = mod.start({
         root: root,
-        stops: STOPS.map(function (s) { return { id: s.id, name: s.name, when: s.when || "", kick: s.kick || "", h: s.h || s.name, chips: s.chips || [], go: s.go || null }; }),
+        stops: STOPS.map(function (s) { return { id: s.id, name: s.name, when: s.when || "", kick: s.kick || "", h: s.h || s.name, chips: s.chips || [], go: s.go || null, facts: s.facts || [] }; }),
+        interests: INTERESTS,
         onExit: exit3,
         onNavigate: function (href) { flood(function () { location.href = href; }); },
         debug: m ? decodeURIComponent(m[1]) : null
