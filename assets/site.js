@@ -295,35 +295,23 @@
   var LINKEDIN = "https://www.linkedin.com/in/enoch-cheng-canada";
   var STOPS = [
     { id: "home", name: "Union Station", scene: null },
-    { id: "brookfield", name: "Brookfield", when: "Fall 2026", kick: "Fall 2026 · Toronto", h: "Brookfield Corporation", chips: ["Tax Analyst Intern", "Tax provisions", "IFRS to US GAAP"], go: null, scene: sceneDowntown,
-      facts: [["The role", "Tax Analyst Intern at Brookfield Corporation, Fall 2026, in Toronto."],
-        ["CRA audits", "Answered CRA audit queries by pulling documentation, reconciling figures and organizing legal documents."],
-        ["Tax provisions", "Prepared quarterly tax provisions for financial statement reporting, including deferred tax assets and liabilities."],
-        ["IFRS to US GAAP", "Helped move tax provision reporting from IFRS to US GAAP, analyzing legal and organizational structures during a major public corporate restructuring."]] },
-    { id: "ridc", name: "RIDC", when: "Winter 2026", kick: "Winter 2026 · Toronto", h: "RIDC", chips: ["Tax Analyst", "Real estate structures", "Python and Excel"], go: null, scene: sceneMidtown,
-      facts: [["The role", "Tax Analyst at RIDC, Winter 2026, in Toronto."],
-        ["T5013 and T2 returns", "Prepared T5013 partnership returns and T2 returns for large real estate investment structures, with 100% compliance."],
-        ["U.S. tax nexus", "Researched U.S. tax nexus rules to find state filing thresholds."],
-        ["Python and Excel", "Built Python and Excel macros that automate data validation and nil roll forwards for multi-million-dollar asset portfolios."]] },
-    { id: "gta", name: "Greater Toronto Area", when: "Home", kick: "Where I grew up", h: "Greater Toronto Area", chips: ["North York", "Markham", "Newmarket", "Aurora"], go: null, scene: sceneMidtown,
-      facts: [["North York", ""], ["Markham", ""], ["Newmarket", ""], ["Aurora", ""]] },
-    { id: "zc", name: "Z&C CPA", when: "Richmond Hill", kick: "Richmond Hill", h: "Z&C CPA Professional Corporation", chips: ["Tax and Payroll Administrator", "30+ client files", "Payroll"], go: null, scene: sceneOffice,
-      facts: [["The role", "Tax and Payroll Administrator at Z&C CPA Professional Corporation, a small accounting firm in Richmond Hill."],
-        ["30+ tax files", "Handled 30+ personal and small business tax files across Markham and Richmond Hill, including T1 and T2 filings."],
-        ["With clients", "Joined a CPA for client presentations and on-site consultations."],
-        ["Payroll", "Ran bi-weekly payroll and remittances, and used Excel to prepare ROEs and T4s."]] },
-    { id: "waterloo", name: "Waterloo", when: "Graduating 2029", kick: "University of Waterloo", h: "University of Waterloo", chips: ["AFM · Data analytics", "GBB · Quantify · CS Club", "Case competitions", "$30K+ raised"], go: null, scene: sceneCampus,
+    { id: "work", name: "Work", when: "Toronto · Richmond Hill", kick: "Toronto · Richmond Hill", h: "Work", chips: ["Brookfield Corporation", "RIDC", "Z&C CPA"], go: null, scene: sceneDowntown,
+      facts: [["Brookfield Corporation", "Tax Analyst Intern, Fall 2026, in Toronto. Prepared quarterly tax provisions, answered CRA audit queries, and helped move tax provision reporting from IFRS to US GAAP during a major restructuring."],
+        ["RIDC", "Tax Analyst, Winter 2026, in Toronto. Prepared T5013 and T2 returns for large real estate structures, researched U.S. tax nexus rules, and built Python and Excel macros for data validation."],
+        ["Z&C CPA", "Tax and Payroll Administrator in Richmond Hill. Handled 30+ personal and small business tax files, joined a CPA at client meetings, and ran bi-weekly payroll, ROEs and T4s."]] },
+    { id: "school", name: "School", when: "Graduating 2029", kick: "University of Waterloo", h: "University of Waterloo", chips: ["AFM · Data analytics", "GBB · Quantify · CS Club", "Case competitions", "$30K+ raised"], go: null, scene: sceneCampus,
       facts: [["Awards", "President's Scholarship of Distinction and the Andrea Linhofer Scholarship."],
         ["The program", "Accounting and Financial Management (BAFM), Advanced Data Analytics stream. Co-op, graduating 2029, with an exchange at CUHK in Fall 2027."],
         ["Case competitions", "6 so far: UW Accounting Conference, Ace Nationals, Accounting for Sustainability, a management consulting case competition, and stock pitches for the Waterloo Finance Association and the Financial Risk Management Association."],
         ["Clubs", "GBB President and Chapter Leader, UW Quantify Sponsorship Coordinator and CS Club External Affairs Coordinator. Over $30K raised across GBB and UW Quantify."]] },
-    { id: "contact", name: "The End", when: "Last stop", kick: "Last stop", h: "Let's talk.", chips: ["English", "French", "Mandarin"], go: ["Message me on LinkedIn", LINKEDIN, true], scene: sceneTerminal, facts: [] }
+    { id: "interests", name: "Interests", when: "Outside work", kick: "Outside work", h: "Interests", chips: ["Aviation", "Baking", "Skiing", "Investing", "Star Wars", "Gaming"], go: null, scene: sceneMidtown, facts: [] },
+    { id: "contact", name: "The End", when: "Last stop", kick: "Last stop", h: "Let's chat.", chips: ["English", "French", "Mandarin"], go: ["Message me on LinkedIn", LINKEDIN, true], scene: sceneTerminal, facts: [] }
   ];
   // interests pass the window while the train keeps moving; `leg` is the stop the train is heading to
   var INTERESTS = [
-    { id: "aviation", leg: "waterloo", h: "Aviation", t: "Favourite fighter: the JAS 39E Gripen E" },
-    { id: "baking", leg: "waterloo", h: "Baking", t: "Favourite to make: macarons" },
-    { id: "skiing", leg: "waterloo", h: "Skiing", t: "Canadian, eh" },
+    { id: "aviation", leg: "interests", h: "Aviation", t: "Favourite fighter: the JAS 39E Gripen E" },
+    { id: "baking", leg: "interests", h: "Baking", t: "Favourite to make: macarons" },
+    { id: "skiing", leg: "interests", h: "Skiing", t: "Canadian, eh" },
     { id: "investing", leg: "contact", h: "Investing", t: "Favourite stock: Cameco. \u201cWonderful company.\u201d (The chart is illustrative.)" },
     { id: "starwars", leg: "contact", h: "Star Wars", t: "A huge Star Wars fan" },
     { id: "gaming", leg: "contact", h: "Gaming", t: "Strategy and competitive games" }
@@ -377,7 +365,7 @@
     hall.appendChild(hero);
     var boards = el("div", "boards");
     var dep = [];
-    for (var i = 1; i <= LAST; i++) dep.push(boardRow([STOPS[i].when, STOPS[i].name, String(i), STOPS[i].id === "gta" ? "Boarding" : "On time"], i, STOPS[i].id === "gta" ? "now" : ""));
+    for (var i = 1; i <= LAST; i++) dep.push(boardRow([STOPS[i].when, STOPS[i].name, String(i), STOPS[i].id === "contact" ? "Boarding" : "On time"], i, STOPS[i].id === "contact" ? "now" : ""));
     boards.appendChild(boardEl("Departures", "出发 · Départs", dep));
     boards.appendChild(boardEl("Arrivals", "到达 · Arrivées", [
       boardRow(["Fall 2027", "Hong Kong", "–", "Expected"], null),
@@ -772,7 +760,7 @@
 
   /* ---------- in and out ---------- */
   /* ---------- the 3D journey (falls back to the 2D ride above) ---------- */
-  var T3URL = new URL("assets/train.js?v=17", location.href).href, t3stop = null, t3root = null;
+  var T3URL = new URL("assets/train.js?v=18", location.href).href, t3stop = null, t3root = null;
   function webgl() { try { var c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"))); } catch (e) { return false; } }
   function prefetch3() { if (prefetch3.done || RM) return; prefetch3.done = true; var l = el("link"); l.rel = "modulepreload"; l.href = T3URL; document.head.appendChild(l); }
   $$("[data-doom]").forEach(function (a) { a.addEventListener("pointerenter", prefetch3); a.addEventListener("focus", prefetch3); });
