@@ -248,12 +248,12 @@ p,ul,ol{margin:0}
 .club{display:flex;flex-direction:column;gap:10px;min-height:400px;padding:28px;border-radius:26px;background:var(--w);color:var(--n);transition:transform .5s var(--pop)}
 .club:hover{transform:translateY(-6px)}
 .club .fig{font-size:clamp(52px,5.4vw,72px);font-weight:700;letter-spacing:-.05em;line-height:1;color:var(--b)}
-.club .figl{color:var(--m);font-size:15px;margin-bottom:auto}
+.club .figl{color:var(--m);font-size:15px}
 .club h3{font-size:26px;letter-spacing:-.03em;margin-top:26px}
 .club .role{font-weight:600}
 .club .dates{color:var(--b)}
 .club p{color:var(--m);font-size:16px}
-@media (max-width:980px){.clubs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(360px,84vw);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:none}.club{scroll-snap-align:start}}
+@media (max-width:980px){.clubs{grid-template-columns:1fr}.club{min-height:0}}
 
 .hk{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:end}
 .hk svg{width:100%;height:auto}
@@ -303,7 +303,6 @@ p,ul,ol{margin:0}
 .rec .sl span{font-family:var(--mono);font-size:11px;opacity:.75}
 .rec .sl em{position:absolute;top:9px;right:9px;font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:3px 6px;border-radius:999px;background:var(--b);color:var(--w)}
 @media (hover:hover) and (pointer:fine){.rec:hover .dw{transform:translateX(22%)}.rec:hover .sl{transform:translateY(-4px) rotate(-2deg)}}
-.rec.on{z-index:3}
 .rec.on .dw{transform:translateX(46%)}
 .rec.on .disc{animation:spin 2.2s linear infinite}
 .rec.on .sl{box-shadow:0 0 0 3px var(--l),0 14px 28px -12px rgb(0 0 0/.8)}
@@ -373,9 +372,9 @@ body.riding #ride{display:block}
 .tside{position:absolute;left:-12%;right:-12%;top:25%;height:44%;border-radius:40px 40px 10px 10px;background:linear-gradient(#f4f6ff,#d8dff3);box-shadow:0 30px 60px rgb(0 0 0/.4)}
 .tside .band{position:absolute;left:0;right:0;top:16%;height:25%;background:repeating-linear-gradient(90deg,#0b1648 0 130px,#d8dff3 130px 146px)}
 .tside .stripe{position:absolute;left:0;right:0;top:62%;height:7%;background:var(--b)}
-.door{position:absolute;left:50%;width:13%;transform:translateX(-50%);top:9%;bottom:0;border-radius:12px 12px 0 0;overflow:hidden;background:linear-gradient(#f4f6ff,#c9d3f5);box-shadow:0 0 0 3px #b9c3e4}
-.door .dl,.door .dr{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(#0b1648 0 30%,#e4e9f7 30%);transition:transform .6s var(--ease)}
-.door .dl{left:0;border-right:1px solid #b9c3e4}.door .dr{right:0}
+#ride .door{position:absolute;left:50%;width:13%;transform:translateX(-50%);top:9%;bottom:0;border-radius:12px 12px 0 0;overflow:hidden;background:linear-gradient(#f4f6ff,#c9d3f5);box-shadow:0 0 0 3px #b9c3e4}
+#ride .door .dl,#ride .door .dr{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(#0b1648 0 30%,#e4e9f7 30%);transition:transform .6s var(--ease)}
+#ride .door .dl{left:0;border-right:1px solid #b9c3e4}#ride .door .dr{right:0}
 .seq.s4 .door .dl{transform:translateX(-100%)}.seq.s4 .door .dr{transform:translateX(100%)}
 .carno{position:absolute;left:50%;bottom:44%;transform:translateX(-50%);z-index:1;color:var(--n);font-size:10px;background:var(--w);padding:2px 6px;border-radius:4px}
 .pfloor{position:absolute;left:0;right:0;bottom:0;height:31%;background:linear-gradient(#c9cfe0,#8f98b3)}
@@ -522,7 +521,7 @@ body.riding3{overflow:hidden}
 .t3-fade{position:absolute;inset:0;background:#05070d;opacity:0;transition:opacity .6s;pointer-events:none}
 .t3-fade.in{opacity:1}
 @media (max-width:760px){
-  .t3-led{left:14px;right:14px;top:66px;width:auto;margin-left:0}
+  .t3-led{left:0;right:auto;top:66px;width:auto;margin:0 14px}
   .t3-card{left:14px;right:14px;width:auto;bottom:74px;padding:20px}
   .t3-rhint{display:none}.t3-spd{top:auto;bottom:calc(96px + env(safe-area-inset-bottom,0px))}
   .t3-exit{padding:9px 14px;font-size:13px}
@@ -628,3 +627,5 @@ body.riding3{overflow:hidden}
 #t3[data-phase=cab] .t3-icap{bottom:auto;top:92px}
 #t3[data-phase=cab] .t3-prompt{bottom:auto;top:max(42vh,260px)}
 #t3[data-phase=cab] .t3-choice{bottom:auto;top:max(38vh,230px)}
+/* on a phone the cab's caption sits under the route board, not on top of it */
+@media (max-width:760px){#t3[data-phase=cab] .t3-icap{top:140px}}
